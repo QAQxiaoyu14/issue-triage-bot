@@ -1,0 +1,62 @@
+# 演示用的自定义配置：改了标签命名、追加了项目专有关键词和优先级规则。
+# 运行：npm run smoke  或  node dist/cli.js analyze --config examples/config.yml --input ...
+version: 1
+provider: rules
+
+labels:
+  type:
+    bug: "kind/bug"
+    feature: "kind/feature"
+    docs: "kind/docs"
+    question: "kind/question"
+    chore: "kind/chore"
+  priority:
+    P0: "prio/P0"
+    P1: "prio/P1"
+    P2: "prio/P2"
+    P3: "prio/P3"
+  extra:
+    needsReproduction: "needs/repro"
+    needsLogs: "needs/logs"
+    needsEnvironment: "needs/env"
+    duplicate: "maybe-duplicate"
+
+classification:
+  keywords:
+    bug:
+      - "导出失败"
+      - "export failure"
+    feature:
+      - "希望支持"
+    docs: []
+
+# 自定义优先级规则永远优先于模型建议。
+priority:
+  rules:
+    - level: P0
+      keywords:
+        - "导出数据损坏"
+        - "export corruption"
+      reason: "导出结果损坏会造成用户数据丢失，必须立即处理"
+    - level: P1
+      keywords:
+        - "阻塞发版"
+        - "weekly release blocked"
+      reason: "阻塞版本发布，需要当周解决"
+
+quality:
+  minBodyLength: 80
+  requireReproFor:
+    - bug
+  followUpEnabled: true
+
+dedup:
+  enabled: true
+  windowDays: 30
+  threshold: 0.65
+  maxResults: 3
+
+comment:
+  enabled: true
+  applyLabels: true
+  marker: "<!-- issue-triage-bot:v0.1.0 -->"

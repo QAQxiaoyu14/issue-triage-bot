@@ -1,0 +1,59 @@
+{
+  "name": "issue-triage-bot",
+  "version": "0.1.0",
+  "description": "Automatic GitHub Issue triage: classify, prioritize, label, ask for missing info and find duplicates.",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "issue-triage-bot": "./dist/cli.js"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/action/package.json",
+    "action.yml",
+    "config.default.yml",
+    "examples/**/*",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "build": "npm run clean && npm run build:lib && npm run build:action",
+    "build:lib": "tsc -p tsconfig.json",
+    "build:action": "ncc build src/action.ts -o dist/action --no-source-map-register && node scripts/postbuild.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:action": "node scripts/smoke-action.mjs",
+    "verify": "npm run typecheck && npm run test && npm run build && npm run smoke && npm run smoke:action"
+  },
+  "keywords": [
+    "github",
+    "issue",
+    "triage",
+    "github-action",
+    "cli",
+    "openai",
+    "deepseek",
+    "ollama"
+  ],
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "commander": "^12.1.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vercel/ncc": "^0.45.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,64 @@
+# issue-triage-bot 默认配置。复制为 issue-triage-bot.yml 后按需修改即可。
+# 用户配置采用深合并：只写要改的字段，其余沿用默认值。
+version: 1
+provider: rules
+
+llm:
+  model: ""
+  baseUrl: ""
+  apiKeyEnv: ""
+  timeoutMs: 20000
+  temperature: 0
+
+labels:
+  type:
+    bug: "type: bug"
+    feature: "type: feature"
+    docs: "type: docs"
+    question: "type: question"
+    chore: "type: chore"
+  priority:
+    P0: "priority: P0"
+    P1: "priority: P1"
+    P2: "priority: P2"
+    P3: "priority: P3"
+  extra:
+    needsReproduction: "needs: reproduction"
+    needsLogs: "needs: logs"
+    needsEnvironment: "needs: environment"
+    duplicate: "possible duplicate"
+
+classification:
+  defaultType: question
+  keywords:
+    bug: []
+    feature: []
+    docs: []
+    question: []
+    chore: []
+
+priority:
+  base:
+    bug: P2
+    feature: P3
+    docs: P3
+    question: P3
+    chore: P3
+  rules: []
+
+quality:
+  minBodyLength: 80
+  requireReproFor:
+    - bug
+  followUpEnabled: true
+
+dedup:
+  enabled: true
+  windowDays: 30
+  threshold: 0.65
+  maxResults: 3
+
+comment:
+  enabled: true
+  applyLabels: true
+  marker: "<!-- issue-triage-bot:v0.1.0 -->"

@@ -1,0 +1,10 @@
+{
+  "number": 142,
+  "title": "App crashes when exporting a report with more than 1000 rows",
+  "body": "It just crashes. Please fix.",
+  "html_url": "https://github.com/acme/report-kit/issues/142",
+  "created_at": "2026-12-08T09:12:33Z",
+  "state": "open",
+  "user": { "login": "mira-chen" },
+  "labels": []
+}

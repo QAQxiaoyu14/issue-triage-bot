@@ -1,0 +1,63 @@
+name: 'Issue Triage Bot'
+description: '自动分类、定级、打标签、礼貌追问并检测重复 GitHub Issue'
+author: 'issue-triage-bot contributors'
+branding:
+  icon: 'tag'
+  color: 'blue'
+
+inputs:
+  github-token:
+    description: '用于读取 Issue、写标签和维护汇总评论的 GitHub Token'
+    required: true
+  config:
+    description: 'YAML 配置文件路径（相对仓库根目录）'
+    required: false
+  provider:
+    description: 'rules | openai | deepseek | grok | ollama；rules 不需要任何 API Key'
+    required: false
+    default: 'rules'
+  model:
+    description: '覆盖模型名'
+    required: false
+  base-url:
+    description: '覆盖 OpenAI 兼容接口地址'
+    required: false
+  api-key-env:
+    description: '覆盖读取 API Key 的环境变量名'
+    required: false
+  window-days:
+    description: '查重时间窗口（天）'
+    required: false
+  threshold:
+    description: '查重标题相似度阈值（0-1）'
+    required: false
+  apply-labels:
+    description: '是否把建议标签写入 Issue'
+    required: false
+    default: 'true'
+  post-comment:
+    description: '是否维护唯一一条汇总评论（幂等更新，不刷屏）'
+    required: false
+    default: 'true'
+
+outputs:
+  type:
+    description: '分类结果：bug / feature / docs / question / chore'
+  priority:
+    description: '优先级：P0 / P1 / P2 / P3'
+  labels:
+    description: '建议标签，逗号分隔'
+  duplicates:
+    description: '疑似重复 Issue 编号的 JSON 数组'
+  needs-follow-up:
+    description: '是否需要向报告者追问'
+  comment-action:
+    description: '汇总评论动作：created / updated / skipped / disabled'
+  comment-id:
+    description: '汇总评论 ID'
+  result-json:
+    description: '完整的 TriageResult JSON'
+
+runs:
+  using: 'node20'
+  main: 'dist/action/index.js'

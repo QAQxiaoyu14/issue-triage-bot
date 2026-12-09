@@ -1,0 +1,25 @@
+{
+  "issues": [
+    {
+      "number": 118,
+      "title": "App crashes when exporting a report with 1000+ rows",
+      "html_url": "https://github.com/acme/report-kit/issues/118",
+      "created_at": "2026-11-28T14:03:11Z",
+      "state": "open"
+    },
+    {
+      "number": 95,
+      "title": "Crash on large CSV export",
+      "html_url": "https://github.com/acme/report-kit/issues/95",
+      "created_at": "2026-11-20T08:41:02Z",
+      "state": "closed"
+    },
+    {
+      "number": 61,
+      "title": "App crashes when exporting a report with more than 1000 rows",
+      "html_url": "https://github.com/acme/report-kit/issues/61",
+      "created_at": "2026-06-01T10:00:00Z",
+      "state": "closed"
+    }
+  ]
+}

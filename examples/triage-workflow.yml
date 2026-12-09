@@ -1,0 +1,26 @@
+# 复制到你的仓库 .github/workflows/issue-triage.yml 后即可使用。
+# 前提：把本项目的 action.yml 与 dist/action/ 复制到
+#       .github/actions/issue-triage-bot/（bundle 自包含，无需 node_modules）。
+name: Issue triage
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 自动分流 Issue
+        uses: ./.github/actions/issue-triage-bot
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          config: .github/issue-triage-bot.yml
+          provider: rules
+          apply-labels: 'true'
+          post-comment: 'true'

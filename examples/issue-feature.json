@@ -1,0 +1,10 @@
+{
+  "number": 137,
+  "title": "Add support for exporting reports to Parquet format",
+  "body": "We archive every generated report in a data lake, and a native Parquet export would remove a conversion step.\n\nUse case: the analytics team runs weekly aggregations over the exported files. Re-parsing CSV currently adds about 20 minutes to every run, and numeric columns lose their types.\n\nEnvironment: report-kit 2.4.1, Node 20.11.1, Ubuntu 22.04.\n\nI am happy to send a PR if we can agree on the API shape first.",
+  "html_url": "https://github.com/acme/report-kit/issues/137",
+  "created_at": "2026-12-05T11:24:00Z",
+  "state": "open",
+  "user": { "login": "dev-olu" },
+  "labels": []
+}

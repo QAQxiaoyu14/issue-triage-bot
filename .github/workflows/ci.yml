@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: 安装依赖
+        run: npm ci
+      - name: 类型检查（源码 + 测试）
+        run: npm run typecheck
+      - name: 单元测试
+        run: npm test
+      - name: 构建（库 + CLI + Action bundle）
+        run: npm run build
+      - name: CLI 冒烟
+        run: npm run smoke
+      - name: GitHub Action 冒烟（本地 mock API）
+        run: npm run smoke:action
+      - name: 生产依赖安全审计
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: 校验打包产物与版本
+        run: |
+          test -s dist/action/index.js
+          test -s dist/cli.js
+          test "$(node -p "require('./package.json').version")" = "0.1.0"
